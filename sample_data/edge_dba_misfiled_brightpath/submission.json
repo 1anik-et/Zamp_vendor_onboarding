@@ -1,0 +1,19 @@
+{
+  "vendor_name": "SwiftFreight Solutions",
+  "legal_entity_name": "BrightPath Logistics LLC",
+  "dba_name": "SwiftFreight Solutions",
+  "country": "US",
+  "tax_id": "47-3829104",
+  "entity_type": "LLC",
+  "website": "https://swiftfreight.com",
+  "contact_name": "Marcus Vance",
+  "contact_email": "ap@swiftfreight.com",
+  "annual_contract_value_usd": 42000.0,
+  "payment_currency": "USD",
+  "bank_account_holder": "BrightPath Logistics LLC",
+  "bank_name": "Bank of America, N.A.",
+  "bank_country": "US",
+  "account_number_or_iban": "3391048271",
+  "routing_or_swift": "121000358",
+  "scenario_tag": "edge_dba_misfiled_brightpath"
+}

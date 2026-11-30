@@ -1,0 +1,19 @@
+{
+  "vendor_name": "Meridian Global Advisory",
+  "legal_entity_name": "Meridian Global Advisory Ltd.",
+  "dba_name": null,
+  "country": "GB",
+  "tax_id": "GB394810294",
+  "entity_type": "Private Limited Company",
+  "website": "https://meridianglobal.co.uk",
+  "contact_name": "Charlotte Davies",
+  "contact_email": "charlotte.davies@meridianglobal.co.uk",
+  "annual_contract_value_usd": 180000.0,
+  "payment_currency": "GBP",
+  "bank_account_holder": "Meridian Global Advisory Ltd.",
+  "bank_name": "NatWest Bank plc",
+  "bank_country": "GB",
+  "account_number_or_iban": "GB29NWBK60161331926819",
+  "routing_or_swift": "NWBKGB2L",
+  "scenario_tag": "edge_scanned_tier_watchlist_meridian"
+}

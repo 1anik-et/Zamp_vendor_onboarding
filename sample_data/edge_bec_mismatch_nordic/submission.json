@@ -1,0 +1,19 @@
+{
+  "vendor_name": "Nordic Supply GmbH",
+  "legal_entity_name": "Nordic Supply GmbH",
+  "dba_name": null,
+  "country": "DE",
+  "tax_id": "DE294810592",
+  "entity_type": "GmbH",
+  "website": "https://nordicsupply.de",
+  "contact_name": "Lukas Weber",
+  "contact_email": "billing@nordic-supply-payments.com",
+  "annual_contract_value_usd": 48000.0,
+  "payment_currency": "EUR",
+  "bank_account_holder": "Nordic Supply GmbH",
+  "bank_name": "Santander Bank Polska S.A.",
+  "bank_country": "PL",
+  "account_number_or_iban": "PL61109010140000071219812874",
+  "routing_or_swift": "WBKPPLPP",
+  "scenario_tag": "edge_bec_mismatch_nordic"
+}

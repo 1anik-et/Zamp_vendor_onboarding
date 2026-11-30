@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+uploads/
+.pytest_cache/
+*.db
+*.log
+cloudflared.exe

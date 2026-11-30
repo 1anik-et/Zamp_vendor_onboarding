@@ -1,0 +1,19 @@
+{
+  "vendor_name": "Apex Cloud Infrastructure",
+  "legal_entity_name": "Apex Cloud Infrastructure Inc.",
+  "dba_name": null,
+  "country": "US",
+  "tax_id": "84-2910452",
+  "entity_type": "C-Corporation",
+  "website": "https://apexcloud.io",
+  "contact_name": "Rachel Lin",
+  "contact_email": "finance@apexcloud.io",
+  "annual_contract_value_usd": 65000.0,
+  "payment_currency": "USD",
+  "bank_account_holder": "Apex Cloud Infrastructure Inc.",
+  "bank_name": "JPMorgan Chase Bank, N.A.",
+  "bank_country": "US",
+  "account_number_or_iban": "409281746519",
+  "routing_or_swift": "021000021",
+  "scenario_tag": "happy_path_apex"
+}

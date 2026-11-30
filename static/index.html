@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriFlow — Vendor Onboarding &amp; KYB Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">VF</div>
+        <div>
+          <div class="brand-title">VeriFlow <span class="brand-tag">KYB &amp; Vendor Onboarding</span></div>
+          <div class="brand-sub">End-to-End Automated Verification, Cross-Document Fraud Screening &amp; Outreach</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Views">
+        <button class="nav-tab active" data-tab="live-run">Live Intake &amp; Run View</button>
+        <button class="nav-tab" data-tab="dashboard">Operations Dashboard <span class="tab-count" id="nav-run-count">0</span></button>
+        <button class="nav-tab" data-tab="registry">Vendor Registry &amp; Rules</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-ai-settings" class="ai-pill ai-pill-warn" title="Configure OpenAI API key and model">
+          <span class="dot"></span>
+          <span id="ai-pill-label">Checking AI...</span>
+        </button>
+        <a href="/docs" target="_blank" rel="noopener" class="btn-ghost btn-sm">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ═══════════════ TAB 1: LIVE INTAKE & RUN VIEW ═══════════════ -->
+    <section id="tab-live-run" class="tab-panel active">
+      <!-- Scenario Bar -->
+      <div class="scenario-bar card">
+        <div class="scenario-header">
+          <div>
+            <h2>Test Scenarios &amp; Edge Cases</h2>
+            <p class="muted">Select a pre-built bundle (with real PDFs &amp; scanned PNGs) or enter a custom vendor submission below.</p>
+          </div>
+          <div class="input-mode-toggle">
+            <button type="button" class="mode-btn active" id="mode-form-btn">Form Intake</button>
+            <button type="button" class="mode-btn" id="mode-json-btn">JSON Payload</button>
+          </div>
+        </div>
+        <div id="scenario-pills" class="scenario-pills"></div>
+        <div id="scenario-description" class="scenario-desc hidden"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Column: Submission Form & File Upload -->
+        <div class="card intake-card">
+          <div class="card-header">
+            <h3>Vendor Onboarding Submission</h3>
+            <button type="button" id="btn-reset-form" class="btn-ghost btn-sm">Blank Form</button>
+          </div>
+
+          <form id="onboarding-form" class="intake-form">
+            <div id="form-fields-view">
+              <div class="form-section-title">1. Legal Entity &amp; Tax Registration</div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Vendor Display Name *</span>
+                  <input type="text" name="vendor_name" required placeholder="e.g., Apex Cloud Infrastructure" />
+                </label>
+                <label class="field">
+                  <span>Registered Legal Entity Name *</span>
+                  <input type="text" name="legal_entity_name" required placeholder="e.g., Apex Cloud Infrastructure Inc." />
+                </label>
+                <label class="field">
+                  <span>DBA / Trade Name (optional)</span>
+                  <input type="text" name="dba_name" placeholder="If trading under another name" />
+                </label>
+                <label class="field">
+                  <span>Entity Structure</span>
+                  <input type="text" name="entity_type" value="Corporation" placeholder="LLC, GmbH, Pvt. Ltd." />
+                </label>
+                <label class="field">
+                  <span>Country (ISO-2) *</span>
+                  <select name="country" required>
+                    <option value="US">US — United States</option>
+                    <option value="GB">GB — United Kingdom</option>
+                    <option value="DE">DE — Germany</option>
+                    <option value="IN">IN — India</option>
+                    <option value="CA">CA — Canada</option>
+                    <option value="SG">SG — Singapore</option>
+                    <option value="AU">AU — Australia</option>
+                    <option value="FR">FR — France</option>
+                    <option value="PL">PL — Poland</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Tax ID (EIN / VAT / GSTIN / ABN) *</span>
+                  <input type="text" name="tax_id" required placeholder="e.g., 84-2910452 or DE294810592" />
+                </label>
+              </div>
+
+              <div class="form-section-title">2. Contact, Corporate Domain &amp; Spend Tier</div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Primary Contact Name *</span>
+                  <input type="text" name="contact_name" required placeholder="e.g., Rachel Lin" />
+                </label>
+                <label class="field">
+                  <span>Contact Email *</span>
+                  <input type="email" name="contact_email" required placeholder="e.g., finance@apexcloud.io" />
+                </label>
+                <label class="field">
+                  <span>Corporate Website</span>
+                  <input type="text" name="website" placeholder="https://apexcloud.io" />
+                </label>
+                <label class="field">
+                  <span>Annual Contract Value (USD) *</span>
+                  <input type="number" name="annual_contract_value_usd" value="50000" min="0" step="1000" required />
+                </label>
+              </div>
+
+              <div class="form-section-title">3. Banking &amp; Payout Details</div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Bank Account Holder *</span>
+                  <input type="text" name="bank_account_holder" required placeholder="Legal beneficiary name on bank letter" />
+                </label>
+                <label class="field">
+                  <span>Bank Name *</span>
+                  <input type="text" name="bank_name" required placeholder="e.g., JPMorgan Chase Bank, N.A." />
+                </label>
+                <label class="field">
+                  <span>Bank Country (ISO-2)</span>
+                  <input type="text" name="bank_country" maxlength="2" placeholder="US, GB, DE, IN..." />
+                </label>
+                <label class="field">
+                  <span>Payment Currency *</span>
+                  <select name="payment_currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="INR">INR</option>
+                    <option value="CAD">CAD</option>
+                    <option value="SGD">SGD</option>
+                    <option value="AUD">AUD</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Account Number / IBAN *</span>
+                  <input type="text" name="account_number_or_iban" required placeholder="Account number or IBAN" />
+                </label>
+                <label class="field">
+                  <span>Routing / SWIFT / IFSC *</span>
+                  <input type="text" name="routing_or_swift" required placeholder="9-digit ABA, SWIFT/BIC, or IFSC" />
+                </label>
+              </div>
+            </div>
+
+            <!-- JSON Paste View -->
+            <div id="json-fields-view" class="hidden">
+              <div class="form-section-title">Raw Vendor Submission JSON</div>
+              <textarea id="raw-json-input" rows="16" spellcheck="false" class="mono-textarea"></textarea>
+            </div>
+
+            <!-- Attachments -->
+            <div class="form-section-title">4. Supporting Compliance Documents (PDF, PNG, JPG)</div>
+            <div id="dropzone" class="dropzone">
+              <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.json" hidden />
+              <div class="dropzone-text">
+                <strong>Drop PDFs or scanned images here</strong>, or
+                <button type="button" id="btn-browse-files" class="link-btn">browse local files</button>
+              </div>
+              <div class="muted small">Supports text PDFs, scanned PNG/JPG certificates (OpenAI Vision OCR), and text/JSON attachments.</div>
+            </div>
+            <div id="attached-files-list" class="attached-files-list"></div>
+
+            <div class="submit-bar">
+              <button type="submit" id="btn-run-pipeline" class="btn-primary btn-lg">
+                Run Live Verification Pipeline
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Live Execution Stream & Decision Output -->
+        <div class="results-column">
+          <!-- Stage Pipeline Card -->
+          <div class="card stage-card">
+            <div class="card-header">
+              <div>
+                <h3>Live Execution Pipeline</h3>
+                <p class="muted small" id="pipeline-subtitle">Ready to ingest submission and stream stage-by-stage verification.</p>
+              </div>
+              <span id="run-id-badge" class="mono-badge hidden"></span>
+            </div>
+            <div id="stages-list" class="stages-list"></div>
+          </div>
+
+          <!-- Decision Output Card -->
+          <div id="decision-panel" class="card decision-card hidden">
+            <div id="decision-banner" class="decision-banner">
+              <div class="decision-banner-left">
+                <div class="status-stamp" id="decision-status-stamp">APPROVED</div>
+                <div>
+                  <h3 id="decision-headline"></h3>
+                  <div class="decision-meta" id="decision-meta"></div>
+                </div>
+              </div>
+              <div class="risk-meter">
+                <div class="risk-score-val" id="decision-risk-score">0</div>
+                <div class="risk-score-label" id="decision-risk-tier">LOW RISK</div>
+              </div>
+            </div>
+
+            <div class="reasoning-box">
+              <div class="section-label">Decision Rationale (Buyer-Readable Audit Summary)</div>
+              <p id="decision-reasoning"></p>
+            </div>
+
+            <!-- Sub-Tabs inside Decision Output -->
+            <div class="subtabs">
+              <button type="button" class="subtab active" data-subtab="rules">Compliance Rules <span id="subtab-rules-count"></span></button>
+              <button type="button" class="subtab" data-subtab="docs">Extracted Documents <span id="subtab-docs-count"></span></button>
+              <button type="button" class="subtab" data-subtab="comms">Vendor Notice &amp; ERP</button>
+              <button type="button" class="subtab" data-subtab="audit">Audit JSON</button>
+            </div>
+
+            <div id="subtab-rules" class="subtab-panel active"></div>
+            <div id="subtab-docs" class="subtab-panel"></div>
+            <div id="subtab-comms" class="subtab-panel"></div>
+            <div id="subtab-audit" class="subtab-panel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TAB 2: OPERATIONS DASHBOARD ═══════════════ -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="kpi-grid" id="dashboard-kpis"></div>
+
+      <div class="card">
+        <div class="card-header dashboard-toolbar">
+          <div>
+            <h3>Onboarding Run History &amp; Audit Log</h3>
+            <p class="muted small">Persistent SQLite log of every executed vendor submission. Click any run to inspect its full audit trail.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="filter-pills" id="status-filters">
+              <button class="filter-pill active" data-status="">All</button>
+              <button class="filter-pill" data-status="APPROVED">Approved</button>
+              <button class="filter-pill" data-status="PENDING">Pending</button>
+              <button class="filter-pill" data-status="REJECTED">Rejected</button>
+            </div>
+            <input type="search" id="dashboard-search" class="search-input" placeholder="Search vendor or Run ID..." />
+            <button type="button" id="btn-refresh-dashboard" class="btn-ghost btn-sm">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Vendor / Legal Entity</th>
+                <th>Country</th>
+                <th>Status</th>
+                <th>Risk Score</th>
+                <th>Mode</th>
+                <th>Duration</th>
+                <th>Timestamp</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="runs-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TAB 3: REGISTRY & RULES ═══════════════ -->
+    <section id="tab-registry" class="tab-panel">
+      <div class="registry-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Active Approved Vendor Registry (SQLite)</h3>
+              <p class="muted small">Used live for SHA-256 bank fingerprint collision and duplicate Tax ID detection.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vendor ID</th>
+                  <th>Legal Entity</th>
+                  <th>Country</th>
+                  <th>Bank &amp; Masked Account</th>
+                  <th>Domain</th>
+                </tr>
+              </thead>
+              <tbody id="registry-vendors-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Sanctions &amp; Restricted Entity Watchlist</h3>
+              <p class="muted small">Screened via normalized token + SequenceMatcher fuzzy entity matching.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Restricted Entity</th>
+                  <th>Country</th>
+                  <th>Source</th>
+                  <th>Sector</th>
+                </tr>
+              </thead>
+              <tbody id="registry-watchlist-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <div>
+            <h3>Automated Policy &amp; Validation Rules Matrix</h3>
+            <p class="muted small">Deterministic financial controls paired with OpenAI Vision extraction and cross-reference synthesis.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Control Name</th>
+                <th>Scope / Jurisdictions</th>
+              </tr>
+            </thead>
+            <tbody id="registry-rules-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════ AI SETTINGS MODAL ═══════════════ -->
+  <div id="ai-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3>OpenAI &amp; Public Tunnel Settings</h3>
+          <p class="muted small">Power live PDF/Vision OCR extraction, semantic risk reasoning, and tailored vendor outreach.</p>
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-ghost btn-sm">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>OpenAI API Key (stored in session / optional local .env)</span>
+          <input type="password" id="modal-openai-key" placeholder="sk-..." autocomplete="off" />
+        </label>
+
+        <label class="field" style="margin-top: 12px;">
+          <span>OpenAI Model</span>
+          <select id="modal-openai-model">
+            <option value="gpt-4o-mini">gpt-4o-mini (Fast + Vision OCR + JSON Schema)</option>
+            <option value="gpt-4o">gpt-4o (High-Accuracy Vision &amp; Complex Reasoning)</option>
+            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+          </select>
+        </label>
+
+        <label class="checkbox-row" style="margin-top: 12px;">
+          <input type="checkbox" id="modal-persist-env" />
+          <span>Also save key to local <code>.env</code> on this machine (keeps it active across restarts &amp; tunnels)</span>
+        </label>
+
+        <div id="modal-test-result" class="notice-box hidden" style="margin-top: 12px;"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-test-openai" class="btn-ghost">Test Connection</button>
+          <button type="button" id="btn-save-openai" class="btn-primary">Save AI Settings</button>
+        </div>
+
+        <div class="tunnel-help">
+          <div class="section-label">Public Live Link Setup (Cloudflare Tunnel / ngrok)</div>
+          <p class="muted small">Expose your running local server to generate the public <strong>Link of the live process</strong>:</p>
+          <pre class="code-mini">cloudflared tunnel --url http://127.0.0.1:8000
+# or:
+ngrok http 8000</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

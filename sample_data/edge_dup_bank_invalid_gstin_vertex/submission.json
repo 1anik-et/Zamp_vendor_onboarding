@@ -1,0 +1,19 @@
+{
+  "vendor_name": "Vertex AI Analytics",
+  "legal_entity_name": "Vertex AI Analytics Pvt. Ltd.",
+  "dba_name": null,
+  "country": "IN",
+  "tax_id": "27ABCDE1234F1Z",
+  "entity_type": "Private Limited",
+  "website": "https://vertexanalytics.in",
+  "contact_name": "Arjun Mehta",
+  "contact_email": "arjun@vertexanalytics.in",
+  "annual_contract_value_usd": 55000.0,
+  "payment_currency": "INR",
+  "bank_account_holder": "Vertex AI Analytics Pvt. Ltd.",
+  "bank_name": "HDFC Bank Ltd.",
+  "bank_country": "IN",
+  "account_number_or_iban": "50200048192011",
+  "routing_or_swift": "HDFC0000240",
+  "scenario_tag": "edge_dup_bank_invalid_gstin_vertex"
+}
