@@ -759,9 +759,11 @@ def evaluate_documents_and_cross_reference(
                 )
             )
 
-    # 4. Document Expiration Check
+    # 4. Document Expiration Check (only applies to expiring compliance certs like COI / SOC2)
     expired_msgs: list[str] = []
     for d in docs:
+        if d.detected_doc_type not in {"coi_insurance", "soc2_compliance"}:
+            continue
         if d.extracted_expiry_date:
             try:
                 exp = date.fromisoformat(d.extracted_expiry_date[:10])

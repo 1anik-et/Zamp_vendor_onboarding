@@ -75,7 +75,8 @@ EXTRACTION_SYSTEM_PROMPT = (
     "rather than a tax registration, bank letter, insurance COI, SOC 2 report, or incorporation "
     "certificate, classify it as 'invoice_misfiled'.\n"
     "- Normalize ISO country codes to 2 uppercase letters (e.g., US, DE, GB, IN, PL).\n"
-    "- Normalize extracted_expiry_date to YYYY-MM-DD when present, otherwise null.\n"
+    "- Normalize extracted_expiry_date to YYYY-MM-DD ONLY for documents that expire (e.g., COI/insurance or SOC 2). "
+    "NEVER treat a W-9 signature date, effective date, or issue date as an expiration date (return null).\n"
     "- Only extract fields explicitly stated in the document; return null for missing fields.\n"
     "- Provide a concise extraction_notes summary and confidence score between 0.0 and 1.0."
 )
