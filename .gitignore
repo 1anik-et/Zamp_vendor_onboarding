@@ -3,6 +3,7 @@
 
 # Allow only selected project folders and .gitignore
 !.gitignore
+!pyproject.toml
 !app/
 !app/**
 !sample_data/
@@ -13,6 +14,7 @@
 !static/**
 !tests/
 !tests/**
+!pyproject.toml
 
 # Ignore Python caches inside allowed folders
 __pycache__/
