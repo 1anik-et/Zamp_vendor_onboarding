@@ -1,10 +1,20 @@
-.venv/
+# Ignore everything by default
+*
+
+# Allow only selected project folders and .gitignore
+!.gitignore
+!app/
+!app/**
+!sample_data/
+!sample_data/**
+!scripts/
+!scripts/**
+!static/
+!static/**
+!tests/
+!tests/**
+
+# Ignore Python caches inside allowed folders
 __pycache__/
 *.pyc
-.env
-data/
-uploads/
 .pytest_cache/
-*.db
-*.log
-cloudflared.exe
