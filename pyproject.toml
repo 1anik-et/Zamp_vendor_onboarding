@@ -2,7 +2,7 @@
 name = "veriflow-onboarding"
 version = "0.1.0"
 description = "Add your description here"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.165.0",
     "fpdf2>=2.9.0",
@@ -16,3 +16,6 @@ dependencies = [
     "python-multipart>=0.0.34",
     "uvicorn[standard]>=0.55.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
